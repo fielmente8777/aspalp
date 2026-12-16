@@ -338,7 +338,7 @@ export const useForm = <T extends BaseFormData = BaseFormData>({
             hid: formHid || contact.formHid,
           };
 
-      const { data } = await axios.post<{ Status: boolean; message?: string }>(
+      const { data } = await axios.post<{ success: boolean; message?: string }>(
         "https://gn.eazotel.com/api/v1/public/leads",
         payload,
         {
