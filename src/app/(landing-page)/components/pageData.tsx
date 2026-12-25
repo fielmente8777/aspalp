@@ -948,7 +948,7 @@ export const FAQData = {
     },
     {
       question: "Can I contact someone directly?",
-      answer: "Yes, You can call at +91 7028010831",
+      answer: "Yes, You can call at +91 7208010831",
     },
   ],
 };
