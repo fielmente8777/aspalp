@@ -2,6 +2,7 @@
 
 import { getDateInputLimits } from "@/hooks/getDateInputLimits";
 import useBookingForm from "@/hooks/useBookingForm";
+import { toLocalDateString } from "@/utils/date";
 import {
   BookingCalenderIcon,
   CalendarIcon,
@@ -20,6 +21,19 @@ interface Props {
 }
 
 const Form2 = ({ gridView }: Props) => {
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
+
+  const guestLabel = `${adults} Adult${
+    adults !== 1 ? "s" : ""
+  }${
+    children > 0
+      ? `, ${children} Child${
+          children !== 1 ? "ren" : ""
+        }`
+      : ""
+  }`;
+
   const {
     isSubmitting,
     errors,
@@ -30,10 +44,13 @@ const Form2 = ({ gridView }: Props) => {
   } = useBookingForm({
     includeCheckIn: true,
     includeCheckOut: true,
+    guests: guestLabel,
 
     onSubmitSuccess: () => {
       setStartDate(null);
       setEndDate(null);
+      setAdults(2);
+      setChildren(0);
     },
   });
 
@@ -49,8 +66,6 @@ const Form2 = ({ gridView }: Props) => {
   const [endDate, setEndDate] = useState<Date | null>(null);
 
   const [guestOpen, setGuestOpen] = useState(false);
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
 
   const handleDateChange = (
     dates: [Date | null, Date | null]
@@ -63,27 +78,17 @@ const Form2 = ({ gridView }: Props) => {
     if (start) {
       setFieldValue(
         "checkIn",
-        start.toISOString().split("T")[0]
+        toLocalDateString(start)
       );
     }
 
     if (end) {
       setFieldValue(
         "checkOut",
-        end.toISOString().split("T")[0]
+        toLocalDateString(end)
       );
     }
   };
-
-  const guestLabel = `${adults} Adult${
-    adults !== 1 ? "s" : ""
-  }${
-    children > 0
-      ? `, ${children} Child${
-          children !== 1 ? "ren" : ""
-        }`
-      : ""
-  }`;
 
   const formFields = [
     {

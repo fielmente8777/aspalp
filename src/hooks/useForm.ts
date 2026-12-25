@@ -2,6 +2,7 @@
 import { useCallback, useState } from "react";
 import axios from "axios";
 import { contact } from "@/utils/constent";
+import { toLocalDateString } from "@/utils/date";
 
 // Types
 interface BaseFormData {
@@ -245,7 +246,7 @@ export const useForm = <T extends BaseFormData = BaseFormData>({
     // Handle single date
     if (singleDateMode) {
       const date = dates instanceof Date ? dates : dates as Date | null;
-      const dateString = date ? date.toISOString().split("T")[0] : "";
+      const dateString = date ? toLocalDateString(date) : "";
       setFormData((prev) => ({ ...prev, checkIn: dateString }));
       
       if (errors.checkIn) {
@@ -259,8 +260,8 @@ export const useForm = <T extends BaseFormData = BaseFormData>({
       const [start, end] = dates;
       setFormData((prev) => ({
         ...prev,
-        checkIn: start ? start.toISOString().split("T")[0] : "",
-        checkOut: end ? end.toISOString().split("T")[0] : "",
+        checkIn: start ? toLocalDateString(start) : "",
+        checkOut: end ? toLocalDateString(end) : "",
       }));
 
       if (errors.checkIn || errors.checkOut) {

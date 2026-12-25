@@ -1,6 +1,7 @@
 "use client";
 import { getDateInputLimits } from "@/hooks/getDateInputLimits";
 import useForm from "@/hooks/useForm";
+import { toLocalDateString } from "@/utils/date";
 import {
   CalendarIcon,
   CallIcon,
@@ -169,10 +170,10 @@ const Form1 = ({ gridView }: Props) => {
     setEndDate(end);
 
     if (start) {
-      setFieldValue("checkIn", start.toISOString().split("T")[0]);
+      setFieldValue("checkIn", toLocalDateString(start));
     }
     if (end) {
-      setFieldValue("checkOut", end.toISOString().split("T")[0]);
+      setFieldValue("checkOut", toLocalDateString(end));
     }
   };
 

@@ -578,7 +578,7 @@ export const AmenitiesData = {
 export const NearbyPlacesData = {
   tagline: "NEARBY PLACES",
   title:
-    'Find the Stay that <span class="text-gold italic">Matches</span> your Trip',
+    'Close to the Places that <span class="text-gold italic">Matter</span>',
   buttons: [
     {
       label: "Enquire Now",

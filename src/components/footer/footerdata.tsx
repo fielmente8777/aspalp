@@ -52,15 +52,16 @@ export const footerData: FooterData = {
     },
   ],
 
+  // Add the real profile links here. An icon stays hidden while its href is empty.
   socials: [
     {
-      icon: <FaFacebookF />,
-      href: "YOUR_FACEBOOK_LINK",
+      icon: <FaFacebookF size={15} />,
+      href: "",
       label: "Facebook",
     },
     {
-      icon: <FaInstagram />,
-      href: "YOUR_INSTAGRAM_LINK",
+      icon: <FaInstagram size={17} />,
+      href: "",
       label: "Instagram",
     },
   ],

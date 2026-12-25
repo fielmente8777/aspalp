@@ -28,6 +28,7 @@ interface UseBookingFormProps {
   includeCheckOut?: boolean;
   includeMessage?: boolean;
   includeNoOfPeople?: boolean;
+  guests?: string;
   formHid?: string;
   onSubmitSuccess?: () => void;
 }
@@ -48,6 +49,7 @@ const useBookingForm = ({
   includeCheckOut,
   includeMessage,
   includeNoOfPeople,
+  guests,
   formHid,
   onSubmitSuccess,
 }: UseBookingFormProps) => {
@@ -205,6 +207,9 @@ const useBookingForm = ({
       }
       if (includeCheckOut) {
         descriptionPart.push(`Check-out: ${formData.checkOut}`);
+      }
+      if (guests) {
+        descriptionPart.push(`Guests: ${guests}`);
       }
       if (includeMessage) {
         descriptionPart.push(`Message: ${formData.message}`);

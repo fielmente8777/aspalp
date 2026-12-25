@@ -5,7 +5,8 @@ import { footerData } from "./footerdata";
 import Form2 from "../forms/Form2";
 import { Container, Section, SectionWithContainer } from "../sectionComponants";
 import Link from "next/link";
-import { FaFacebookF, FaInstagram } from "react-icons/fa";
+
+const socials = footerData.socials.filter((social) => social.href);
 
 const Footer = () => {
   return (
@@ -72,27 +73,20 @@ const Footer = () => {
                 </ul>
 
                 {/* Social Icons - Only under CONTACT */}
-                {list.title === "CONTACT" && (
+                {list.title === "CONTACT" && socials.length > 0 && (
                   <div className="flex items-center gap-4 mt-7">
-                    <Link
-                      href="YOUR_FACEBOOK_URL"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Facebook"
-                      className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-gold hover:border-gold hover:text-p1 transition-all duration-300"
-                    >
-                      <FaFacebookF size={15} />
-                    </Link>
-
-                    <Link
-                      href="YOUR_INSTAGRAM_URL"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Instagram"
-                      className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-gold hover:border-gold hover:text-p1 transition-all duration-300"
-                    >
-                      <FaInstagram size={17} />
-                    </Link>
+                    {socials.map((social) => (
+                      <Link
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-gold hover:border-gold hover:text-p1 transition-all duration-300"
+                      >
+                        {social.icon}
+                      </Link>
+                    ))}
                   </div>
                 )}
               </div>
